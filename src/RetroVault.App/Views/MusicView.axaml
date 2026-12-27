@@ -1,0 +1,201 @@
+﻿<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:RetroVault.App.ViewModels"
+    x:Class="RetroVault.App.Views.MusicView"
+    x:DataType="vm:MusicViewModel">
+
+	<Grid RowDefinitions="Auto,Auto,*"
+          RowSpacing="22">
+
+		<!-- COLLECTION TOOLBAR -->
+		<Grid ColumnDefinitions="*,Auto"
+              VerticalAlignment="Center">
+
+			<StackPanel Spacing="5">
+				<TextBlock
+                    Text="Your music collection"
+                    FontSize="19"
+                    FontWeight="SemiBold"
+                    Foreground="White"/>
+
+				<TextBlock
+                    Text="{Binding AlbumCountText}"
+                    FontSize="12"
+                    Foreground="#9999A8"/>
+			</StackPanel>
+
+			<Button Grid.Column="1"
+                    Content="+ Add Album"
+                    Background="#6666D9"
+                    Foreground="White"
+                    Padding="18,11"
+                    CornerRadius="8"
+                    IsEnabled="False"/>
+
+		</Grid>
+
+		<!-- SEARCH AND FILTERS -->
+		<Grid Grid.Row="1"
+              ColumnDefinitions="*,Auto,Auto"
+              ColumnSpacing="12">
+
+			<TextBox
+                PlaceholderText="Search albums, artists or genres..."
+                Text="{Binding SearchText, Mode=TwoWay}"
+                Background="#191920"
+                Foreground="White"
+                BorderBrush="#30303C"
+                CornerRadius="8"
+                Padding="12"/>
+
+			<ComboBox Grid.Column="1"
+                      Width="145"
+                      ItemsSource="{Binding SortOptions}"
+                      SelectedItem="{Binding SortOption}"
+                      Background="#191920"
+                      Foreground="White"
+                      CornerRadius="8"/>
+
+			<StackPanel Grid.Column="2"
+                        Orientation="Horizontal"
+                        Spacing="6">
+
+				<Button
+                    Content="Grid"
+                    Click="ShowGrid_Click"
+                    Padding="12,9"/>
+
+				<Button
+                    Content="Table"
+                    Click="ShowTable_Click"
+                    Padding="12,9"/>
+
+			</StackPanel>
+
+		</Grid>
+
+		<!-- ALBUM COLLECTION -->
+		<Border Grid.Row="2"
+                Background="#191920"
+                CornerRadius="12"
+                Padding="20">
+
+			<Grid>
+
+				<!-- GRID VIEW -->
+				<ScrollViewer
+                    VerticalScrollBarVisibility="Auto"
+                    HorizontalScrollBarVisibility="Disabled"
+                    IsVisible="{Binding IsGridView}">
+
+					<ItemsControl ItemsSource="{Binding FilteredAlbums}">
+
+						<ItemsControl.ItemsPanel>
+							<ItemsPanelTemplate>
+								<WrapPanel ItemWidth="175"
+                                           ItemHeight="245"/>
+							</ItemsPanelTemplate>
+						</ItemsControl.ItemsPanel>
+
+						<ItemsControl.ItemTemplate>
+							<DataTemplate x:DataType="vm:AlbumItem">
+
+								<StackPanel Margin="8"
+                                            Spacing="8">
+
+									<!-- ARTWORK PLACEHOLDER -->
+									<Border
+                                        Width="155"
+                                        Height="155"
+                                        Background="#303040"
+                                        CornerRadius="8">
+
+										<Grid>
+											<TextBlock
+                                                Text="♫"
+                                                FontSize="52"
+                                                Foreground="#8585AD"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"/>
+										</Grid>
+
+									</Border>
+
+									<!-- ALBUM INFORMATION -->
+									<TextBlock
+                                        Text="{Binding Title}"
+                                        FontSize="13"
+                                        FontWeight="SemiBold"
+                                        Foreground="White"
+                                        TextTrimming="CharacterEllipsis"/>
+
+									<TextBlock
+                                        Text="{Binding Artist}"
+                                        FontSize="12"
+                                        Foreground="#A0A0AD"
+                                        TextTrimming="CharacterEllipsis"/>
+
+									<TextBlock
+                                        Text="{Binding Year}"
+                                        FontSize="11"
+                                        Foreground="#777783"/>
+
+								</StackPanel>
+
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+
+					</ItemsControl>
+
+				</ScrollViewer>
+
+				<!-- TABLE VIEW -->
+				<DataGrid
+                    x:Name="AlbumTable"
+                    ItemsSource="{Binding FilteredAlbums}"
+                    IsVisible="{Binding IsTableView}"
+                    AutoGenerateColumns="False"
+                    IsReadOnly="True"
+                    GridLinesVisibility="Horizontal"
+                    Background="#191920"
+                    Foreground="White">
+
+					<DataGrid.Columns>
+
+						<DataGridTextColumn
+                            Header="Artist"
+                            Binding="{Binding Artist}"
+                            Width="2*"/>
+
+						<DataGridTextColumn
+                            Header="Album"
+                            Binding="{Binding Title}"
+                            Width="2*"/>
+
+						<DataGridTextColumn
+                            Header="Year"
+                            Binding="{Binding Year}"
+                            Width="*"/>
+
+						<DataGridTextColumn
+                            Header="Genre"
+                            Binding="{Binding Genre}"
+                            Width="2*"/>
+
+						<DataGridTextColumn
+                            Header="Format"
+                            Binding="{Binding Format}"
+                            Width="*"/>
+
+					</DataGrid.Columns>
+
+				</DataGrid>
+
+			</Grid>
+
+		</Border>
+
+	</Grid>
+
+</UserControl>

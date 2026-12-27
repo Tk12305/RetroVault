@@ -9,6 +9,14 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     private string currentPage = "Dashboard";
 
+    [ObservableProperty]
+    private ViewModelBase currentPageViewModel;
+
+    public MainViewModel()
+    {
+        currentPageViewModel = new DashboardViewModel();
+    }
+
     public string PageDescription => CurrentPage switch
     {
         "Dashboard" => "Your personal media collection, all in one place.",
@@ -29,14 +37,6 @@ public partial class MainViewModel : ViewModelBase
     public bool IsWishlistSelected => CurrentPage == "Wishlist";
     public bool IsSettingsSelected => CurrentPage == "Settings";
 
-    // Sample collection statistics
-    public int TotalItems => MusicCount + FilmsCount + GamesCount + BooksCount;
-
-    public int MusicCount => 42;
-    public int FilmsCount => 28;
-    public int GamesCount => 16;
-    public int BooksCount => 35;
-
     partial void OnCurrentPageChanged(string value)
     {
         OnPropertyChanged(nameof(PageDescription));
@@ -53,6 +53,24 @@ public partial class MainViewModel : ViewModelBase
     [RelayCommand]
     private void Navigate(string page)
     {
+        if (string.IsNullOrWhiteSpace(page))
+            return;
+
+        if (CurrentPage == page)
+            return;
+
         CurrentPage = page;
+
+        CurrentPageViewModel = page switch
+        {
+            "Dashboard" => new DashboardViewModel(),
+            "Music" => new MusicViewModel(),
+            "Films & TV" => new SectionViewModel("Films & TV"),
+            "Games" => new SectionViewModel("Games"),
+            "Books" => new SectionViewModel("Books"),
+            "Wishlist" => new SectionViewModel("Wishlist"),
+            "Settings" => new SectionViewModel("Settings"),
+            _ => new DashboardViewModel()
+        };
     }
 }

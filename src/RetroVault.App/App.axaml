@@ -9,7 +9,9 @@
         <local:ViewLocator />
     </Application.DataTemplates>
 
-    <Application.Styles>
-        <Fluent2Theme />
-    </Application.Styles>
+	<Application.Styles>
+		<Fluent2Theme />
+
+		<StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+	</Application.Styles>
 </Application>

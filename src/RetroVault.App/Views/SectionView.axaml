@@ -1,0 +1,60 @@
+﻿<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="RetroVault.App.Views.SectionView">
+
+	<ScrollViewer
+        VerticalScrollBarVisibility="Auto">
+
+		<StackPanel Spacing="24" Margin="30">
+
+			<!-- SECTION HEADER -->
+			<StackPanel Spacing="6">
+
+				<TextBlock
+					x:Name="SectionTitle"
+					Text="Collection"
+					FontSize="30"
+					FontWeight="Bold"
+					Foreground="White"/>
+
+				<TextBlock
+					x:Name="SectionDescription"
+					Text="Browse and manage your collection."
+					FontSize="14"
+					Foreground="#9999A5"/>
+
+           </StackPanel>
+
+			<!-- EMPTY COLLECTION -->
+			<Border
+                Background="#191920"
+                CornerRadius="12"
+                Padding="30">
+
+				<StackPanel
+                    Spacing="12"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+
+					<TextBlock
+                        Text="Nothing here yet"
+                        FontSize="20"
+                        FontWeight="SemiBold"
+                        Foreground="White"
+                        HorizontalAlignment="Center"/>
+
+					<TextBlock
+                        Text="Your collection items will appear here."
+                        FontSize="14"
+                        Foreground="#9999A5"
+                        HorizontalAlignment="Center"
+                        TextWrapping="Wrap"/>
+
+				</StackPanel>
+			</Border>
+
+		</StackPanel>
+	</ScrollViewer>
+
+</UserControl>

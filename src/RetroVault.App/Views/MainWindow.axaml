@@ -11,7 +11,6 @@
         Background="#111116"
         Icon="/Assets/avalonia-logo.ico">
 
-
 	<Window.Styles>
 
 		<!-- Default navigation button -->
@@ -37,7 +36,6 @@
 
 	</Window.Styles>
 
-
 	<Grid ColumnDefinitions="230,*">
 
 		<!-- SIDEBAR -->
@@ -47,7 +45,9 @@
 
 			<Grid RowDefinitions="Auto,*,Auto">
 
+				<!-- LOGO -->
 				<StackPanel Spacing="6">
+
 					<TextBlock Text="RETROVAULT"
                                FontSize="23"
                                FontWeight="Bold"
@@ -57,6 +57,7 @@
                                FontSize="10"
                                Foreground="#888895"
                                LetterSpacing="2"/>
+
 				</StackPanel>
 
 				<!-- NAVIGATION -->
@@ -72,43 +73,33 @@
 
 					<Button Content="Dashboard"
                             Classes="nav-button"
-							Classes.selected="{Binding IsDashboardSelected}"
-							Command="{Binding NavigateCommand}"
-                            CommandParameter="Dashboard"
-                            HorizontalContentAlignment="Left"
-                            Padding="14,12"/>
+                            Classes.selected="{Binding IsDashboardSelected}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="Dashboard"/>
 
 					<Button Content="Music"
                             Classes="nav-button"
-							Classes.selected="{Binding IsMusicSelected}"
-							Command="{Binding NavigateCommand}"
-                            CommandParameter="Music"
-                            HorizontalContentAlignment="Left"
-                            Padding="14,12"/>
+                            Classes.selected="{Binding IsMusicSelected}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="Music"/>
 
 					<Button Content="Films &amp; TV"
                             Classes="nav-button"
-							Classes.selected="{Binding IsFilmsSelected}"
-							Command="{Binding NavigateCommand}"
-                            CommandParameter="Films &amp; TV"
-                            HorizontalContentAlignment="Left"
-                            Padding="14,12"/>
+                            Classes.selected="{Binding IsFilmsSelected}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="Films &amp; TV"/>
 
 					<Button Content="Games"
                             Classes="nav-button"
-							Classes.selected="{Binding IsGamesSelected}"
-							Command="{Binding NavigateCommand}"
-                            CommandParameter="Games"
-                            HorizontalContentAlignment="Left"
-                            Padding="14,12"/>
+                            Classes.selected="{Binding IsGamesSelected}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="Games"/>
 
 					<Button Content="Books"
                             Classes="nav-button"
-							Classes.selected="{Binding IsBooksSelected}"
-							Command="{Binding NavigateCommand}"
-                            CommandParameter="Books"
-                            HorizontalContentAlignment="Left"
-                            Padding="14,12"/>
+                            Classes.selected="{Binding IsBooksSelected}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="Books"/>
 
 					<TextBlock Text="PERSONAL"
                                Foreground="#777783"
@@ -118,19 +109,15 @@
 
 					<Button Content="Wishlist"
                             Classes="nav-button"
-							Classes.selected="{Binding IsWishlistSelected}"
-							Command="{Binding NavigateCommand}"
-                            CommandParameter="Wishlist"
-                            HorizontalContentAlignment="Left"
-                            Padding="14,12"/>
+                            Classes.selected="{Binding IsWishlistSelected}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="Wishlist"/>
 
 					<Button Content="Settings"
                             Classes="nav-button"
-							Classes.selected="{Binding IsSettingsSelected}"
-							Command="{Binding NavigateCommand}"
-                            CommandParameter="Settings"
-                            HorizontalContentAlignment="Left"
-                            Padding="14,12"/>
+                            Classes.selected="{Binding IsSettingsSelected}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="Settings"/>
 
 				</StackPanel>
 
@@ -142,15 +129,17 @@
                            HorizontalAlignment="Center"/>
 
 			</Grid>
+
 		</Border>
 
-		<!-- MAIN CONTENT -->
+		<!-- MAIN CONTENT AREA -->
 		<Grid Grid.Column="1"
               RowDefinitions="Auto,*"
               Margin="32">
 
-			<!-- HEADER -->
+			<!-- PAGE HEADER -->
 			<StackPanel Spacing="7">
+
 				<TextBlock Text="{Binding CurrentPage}"
                            FontSize="30"
                            FontWeight="Bold"
@@ -159,195 +148,13 @@
 				<TextBlock Text="{Binding PageDescription}"
                            FontSize="14"
                            Foreground="#9999A8"/>
+
 			</StackPanel>
 
-			<!-- CONTENT AREA -->
-
-			<!-- DASHBOARD CONTENT -->
-			<ScrollViewer Grid.Row="1"
-						  Margin="0,30,0,0"
-						  VerticalScrollBarVisibility="Auto">
-
-				<StackPanel Spacing="24">
-
-					<!-- COLLECTION OVERVIEW -->
-					<Border Background="#191920"
-							CornerRadius="12"
-							Padding="24">
-
-						<StackPanel Spacing="18">
-
-							<StackPanel Spacing="5">
-								<TextBlock Text="Collection overview"
-										   FontSize="20"
-										   FontWeight="SemiBold"
-										   Foreground="#FFFFFF"/>
-
-								<TextBlock Text="An overview of your media library."
-										   Foreground="#9999A8"
-										   FontSize="13"/>
-							</StackPanel>
-
-							<Grid ColumnDefinitions="*,*,*,*,*"
-								  ColumnSpacing="12">
-
-								<Border Grid.Column="0"
-										Background="#252530"
-										CornerRadius="10"
-										Padding="16">
-									<StackPanel Spacing="8">
-										<TextBlock Text="TOTAL ITEMS"
-												   Foreground="#9999A8"
-												   FontSize="10"/>
-										<TextBlock Text="{Binding TotalItems}"
-												   Foreground="#FFFFFF"
-												   FontSize="27"
-												   FontWeight="Bold"/>
-									</StackPanel>
-								</Border>
-
-								<Border Grid.Column="1"
-										Background="#252530"
-										CornerRadius="10"
-										Padding="16">
-									<StackPanel Spacing="8">
-										<TextBlock Text="MUSIC"
-												   Foreground="#9999A8"
-												   FontSize="10"/>
-										<TextBlock Text="{Binding MusicCount}"
-												   Foreground="#FFFFFF"
-												   FontSize="27"
-												   FontWeight="Bold"/>
-									</StackPanel>
-								</Border>
-
-								<Border Grid.Column="2"
-										Background="#252530"
-										CornerRadius="10"
-										Padding="16">
-									<StackPanel Spacing="8">
-										<TextBlock Text="FILMS &amp; TV"
-												   Foreground="#9999A8"
-												   FontSize="10"/>
-										<TextBlock Text="{Binding FilmsCount}"
-												   Foreground="#FFFFFF"
-												   FontSize="27"
-												   FontWeight="Bold"/>
-									</StackPanel>
-								</Border>
-
-								<Border Grid.Column="3"
-										Background="#252530"
-										CornerRadius="10"
-										Padding="16">
-									<StackPanel Spacing="8">
-										<TextBlock Text="GAMES"
-												   Foreground="#9999A8"
-												   FontSize="10"/>
-										<TextBlock Text="{Binding GamesCount}"
-												   Foreground="#FFFFFF"
-												   FontSize="27"
-												   FontWeight="Bold"/>
-									</StackPanel>
-								</Border>
-
-								<Border Grid.Column="4"
-										Background="#252530"
-										CornerRadius="10"
-										Padding="16">
-									<StackPanel Spacing="8">
-										<TextBlock Text="BOOKS"
-												   Foreground="#9999A8"
-												   FontSize="10"/>
-										<TextBlock Text="{Binding BooksCount}"
-												   Foreground="#FFFFFF"
-												   FontSize="27"
-												   FontWeight="Bold"/>
-									</StackPanel>
-								</Border>
-
-							</Grid>
-
-						</StackPanel>
-
-					</Border>
-
-					<!-- QUICK ACCESS -->
-					<StackPanel Spacing="15">
-
-						<TextBlock Text="Your collections"
-								   FontSize="20"
-								   FontWeight="SemiBold"
-								   Foreground="#FFFFFF"/>
-
-						<Grid ColumnDefinitions="*,*,*"
-							  ColumnSpacing="14"
-							  RowDefinitions="Auto,Auto"
-							  RowSpacing="14">
-
-							<Button Grid.Row="0" Grid.Column="0"
-									Content="Music  →"
-									Command="{Binding NavigateCommand}"
-									CommandParameter="Music"
-									Padding="20"
-									HorizontalContentAlignment="Left"/>
-
-							<Button Grid.Row="0" Grid.Column="1"
-									Content="Films &amp; TV  →"
-									Command="{Binding NavigateCommand}"
-									CommandParameter="Films &amp; TV"
-									Padding="20"
-									HorizontalContentAlignment="Left"/>
-
-							<Button Grid.Row="0" Grid.Column="2"
-									Content="Games  →"
-									Command="{Binding NavigateCommand}"
-									CommandParameter="Games"
-									Padding="20"
-									HorizontalContentAlignment="Left"/>
-
-							<Button Grid.Row="1" Grid.Column="0"
-									Content="Books  →"
-									Command="{Binding NavigateCommand}"
-									CommandParameter="Books"
-									Padding="20"
-									HorizontalContentAlignment="Left"/>
-
-							<Button Grid.Row="1" Grid.Column="1"
-									Content="Wishlist  →"
-									Command="{Binding NavigateCommand}"
-									CommandParameter="Wishlist"
-									Padding="20"
-									HorizontalContentAlignment="Left"/>
-
-						</Grid>
-
-					</StackPanel>
-
-					<!-- RECENTLY ADDED -->
-					<Border Background="#191920"
-							CornerRadius="12"
-							Padding="24">
-
-						<StackPanel Spacing="10">
-
-							<TextBlock Text="Recently added"
-									   FontSize="20"
-									   FontWeight="SemiBold"
-									   Foreground="#FFFFFF"/>
-
-							<TextBlock Text="Your latest additions will appear here once collection management is implemented."
-									   TextWrapping="Wrap"
-									   Foreground="#9999A8"
-									   FontSize="13"/>
-
-					   </StackPanel>
-
-			      </Border>
-
-			  </StackPanel>
-
-		  </ScrollViewer>
+			<!-- DYNAMIC PAGE CONTENT -->
+			<ContentControl Grid.Row="1"
+                            Margin="0,30,0,0"
+                            Content="{Binding CurrentPageViewModel}"/>
 
 		</Grid>
 

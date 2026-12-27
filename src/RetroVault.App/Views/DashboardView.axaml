@@ -1,0 +1,249 @@
+﻿<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="RetroVault.App.Views.DashboardView">
+
+	<ScrollViewer
+        VerticalScrollBarVisibility="Auto"
+        HorizontalScrollBarVisibility="Disabled">
+
+		<StackPanel Spacing="24" Margin="30">
+
+			<!-- PAGE HEADER -->
+			<StackPanel Spacing="6">
+				<TextBlock
+                    Text="Dashboard"
+                    FontSize="30"
+                    FontWeight="Bold"
+                    Foreground="#FFFFFF"/>
+
+				<TextBlock
+                    Text="Your personal media collection at a glance."
+                    FontSize="14"
+                    Foreground="#9999A5"/>
+			</StackPanel>
+
+			<!-- COLLECTION OVERVIEW -->
+			<Border
+                Background="#191920"
+                CornerRadius="12"
+                Padding="24">
+
+				<StackPanel Spacing="18">
+
+					<TextBlock
+                        Text="Collection Overview"
+                        FontSize="19"
+                        FontWeight="SemiBold"
+                        Foreground="White"/>
+
+					<Grid ColumnDefinitions="*,*,*,*"
+                          ColumnSpacing="16">
+
+						<Border
+                            Grid.Column="0"
+                            Background="#23232D"
+                            CornerRadius="10"
+                            Padding="16">
+							<StackPanel Spacing="8">
+								<TextBlock
+                                    Text="TOTAL ITEMS"
+                                    FontSize="11"
+                                    Foreground="#9999A5"/>
+								<TextBlock
+                                    Text="0"
+                                    FontSize="30"
+                                    FontWeight="Bold"
+                                    Foreground="White"/>
+							</StackPanel>
+						</Border>
+
+						<Border
+                            Grid.Column="1"
+                            Background="#23232D"
+                            CornerRadius="10"
+                            Padding="16">
+							<StackPanel Spacing="8">
+								<TextBlock
+                                    Text="MUSIC"
+                                    FontSize="11"
+                                    Foreground="#9999A5"/>
+								<TextBlock
+                                    Text="0"
+                                    FontSize="30"
+                                    FontWeight="Bold"
+                                    Foreground="#8B9EFF"/>
+							</StackPanel>
+						</Border>
+
+						<Border
+                            Grid.Column="2"
+                            Background="#23232D"
+                            CornerRadius="10"
+                            Padding="16">
+							<StackPanel Spacing="8">
+								<TextBlock
+                                    Text="FILMS &amp; TV"
+                                    FontSize="11"
+                                    Foreground="#9999A5"/>
+								<TextBlock
+                                    Text="0"
+                                    FontSize="30"
+                                    FontWeight="Bold"
+                                    Foreground="#B58BFF"/>
+							</StackPanel>
+						</Border>
+
+						<Border
+                            Grid.Column="3"
+                            Background="#23232D"
+                            CornerRadius="10"
+                            Padding="16">
+							<StackPanel Spacing="8">
+								<TextBlock
+                                    Text="GAMES"
+                                    FontSize="11"
+                                    Foreground="#9999A5"/>
+								<TextBlock
+                                    Text="0"
+                                    FontSize="30"
+                                    FontWeight="Bold"
+                                    Foreground="#70D6A0"/>
+							</StackPanel>
+						</Border>
+
+					</Grid>
+				</StackPanel>
+			</Border>
+
+			<!-- RECENTLY ADDED -->
+			<Border
+                Background="#191920"
+                CornerRadius="12"
+                Padding="24">
+
+				<StackPanel Spacing="18">
+
+					<StackPanel Spacing="5">
+						<TextBlock
+                            Text="Recently Added"
+                            FontSize="19"
+                            FontWeight="SemiBold"
+                            Foreground="White"/>
+
+						<TextBlock
+                            Text="Your latest additions to RetroVault."
+                            FontSize="13"
+                            Foreground="#9999A5"/>
+					</StackPanel>
+
+					<Border
+                        Background="#23232D"
+                        CornerRadius="8"
+                        Padding="20">
+
+						<StackPanel
+                            HorizontalAlignment="Center"
+                            Spacing="8">
+
+							<TextBlock
+                                Text="Your collection is empty"
+                                FontSize="16"
+                                FontWeight="SemiBold"
+                                Foreground="White"
+                                HorizontalAlignment="Center"/>
+
+							<TextBlock
+                                Text="Add your first item to see it here."
+                                FontSize="13"
+                                Foreground="#9999A5"
+                                HorizontalAlignment="Center"/>
+
+						</StackPanel>
+					</Border>
+
+				</StackPanel>
+			</Border>
+
+			<!-- QUICK ACCESS -->
+			<Border
+                Background="#191920"
+                CornerRadius="12"
+                Padding="24">
+
+				<StackPanel Spacing="18">
+
+					<TextBlock
+                        Text="Quick Access"
+                        FontSize="19"
+                        FontWeight="SemiBold"
+                        Foreground="White"/>
+
+					<Grid ColumnDefinitions="*,*,*"
+                          ColumnSpacing="16">
+
+						<Border
+                            Grid.Column="0"
+                            Background="#23232D"
+                            CornerRadius="10"
+                            Padding="18">
+							<StackPanel Spacing="8">
+								<TextBlock
+                                    Text="Music"
+                                    FontSize="16"
+                                    FontWeight="SemiBold"
+                                    Foreground="White"/>
+								<TextBlock
+                                    Text="Browse your music collection"
+                                    FontSize="12"
+                                    Foreground="#9999A5"
+                                    TextWrapping="Wrap"/>
+							</StackPanel>
+						</Border>
+
+						<Border
+                            Grid.Column="1"
+                            Background="#23232D"
+                            CornerRadius="10"
+                            Padding="18">
+							<StackPanel Spacing="8">
+								<TextBlock
+                                    Text="Films &amp; TV"
+                                    FontSize="16"
+                                    FontWeight="SemiBold"
+                                    Foreground="White"/>
+								<TextBlock
+                                    Text="Explore films and television"
+                                    FontSize="12"
+                                    Foreground="#9999A5"
+                                    TextWrapping="Wrap"/>
+							</StackPanel>
+						</Border>
+
+						<Border
+                            Grid.Column="2"
+                            Background="#23232D"
+                            CornerRadius="10"
+                            Padding="18">
+							<StackPanel Spacing="8">
+								<TextBlock
+                                    Text="Games"
+                                    FontSize="16"
+                                    FontWeight="SemiBold"
+                                    Foreground="White"/>
+								<TextBlock
+                                    Text="Browse your games collection"
+                                    FontSize="12"
+                                    Foreground="#9999A5"
+                                    TextWrapping="Wrap"/>
+							</StackPanel>
+						</Border>
+
+					</Grid>
+				</StackPanel>
+			</Border>
+
+		</StackPanel>
+	</ScrollViewer>
+
+</UserControl>
