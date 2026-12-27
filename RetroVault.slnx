@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RetroVault.App/RetroVault.App.csproj" />
+    <Project Path="src/RetroVault.Core/RetroVault.Core.csproj" />
+    <Project Path="src/RetroVault.Data/RetroVault.Data.csproj" />
+    <Project Path="src/RetroVault.Services/RetroVault.Services.csproj" />
+    <Project Path="src/RetroVault.Tests/RetroVault.Tests.csproj" />
+  </Folder>
+</Solution>
