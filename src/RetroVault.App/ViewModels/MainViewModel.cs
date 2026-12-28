@@ -1,4 +1,4 @@
-
+using System.Collections.Generic;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -6,6 +6,8 @@ namespace RetroVault.App.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
+    private readonly Dictionary<string, ViewModelBase> _pages = new();
+
     [ObservableProperty]
     private string currentPage = "Dashboard";
 
@@ -14,7 +16,15 @@ public partial class MainViewModel : ViewModelBase
 
     public MainViewModel()
     {
-        currentPageViewModel = new DashboardViewModel();
+        _pages["Dashboard"] = new DashboardViewModel(Navigate);
+        _pages["Music"] = new MusicViewModel();
+        _pages["Films & TV"] = new SectionViewModel("Films & TV");
+        _pages["Games"] = new SectionViewModel("Games");
+        _pages["Books"] = new SectionViewModel("Books");
+        _pages["Wishlist"] = new SectionViewModel("Wishlist");
+        _pages["Settings"] = new SectionViewModel("Settings");
+
+        currentPageViewModel = _pages["Dashboard"];
     }
 
     public string PageDescription => CurrentPage switch
@@ -56,21 +66,10 @@ public partial class MainViewModel : ViewModelBase
         if (string.IsNullOrWhiteSpace(page))
             return;
 
-        if (CurrentPage == page)
+        if (!_pages.TryGetValue(page, out var viewModel))
             return;
 
         CurrentPage = page;
-
-        CurrentPageViewModel = page switch
-        {
-            "Dashboard" => new DashboardViewModel(),
-            "Music" => new MusicViewModel(),
-            "Films & TV" => new SectionViewModel("Films & TV"),
-            "Games" => new SectionViewModel("Games"),
-            "Books" => new SectionViewModel("Books"),
-            "Wishlist" => new SectionViewModel("Wishlist"),
-            "Settings" => new SectionViewModel("Settings"),
-            _ => new DashboardViewModel()
-        };
+        CurrentPageViewModel = viewModel;
     }
 }

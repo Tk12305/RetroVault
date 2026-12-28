@@ -4,12 +4,12 @@
         x:Class="RetroVault.App.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Title="RetroVault"
-        Width="1200"
-        Height="750"
+        Width="1280"
+        Height="720"
         MinWidth="950"
         MinHeight="600"
         Background="#111116"
-        Icon="/Assets/avalonia-logo.ico">
+        Icon="/Assets/Vault.png">
 
 	<Window.Styles>
 
@@ -21,17 +21,27 @@
 			<Setter Property="Padding" Value="14,12"/>
 			<Setter Property="CornerRadius" Value="8"/>
 			<Setter Property="BorderThickness" Value="0"/>
+			<Setter Property="FontSize" Value="14"/>
+			<Setter Property="FontWeight" Value="Medium"/>
 		</Style>
 
 		<!-- Selected navigation button -->
 		<Style Selector="Button.nav-button.selected">
-			<Setter Property="Background" Value="#303044"/>
+			<Setter Property="Background" Value="#292943"/>
 			<Setter Property="Foreground" Value="#FFFFFF"/>
+			<Setter Property="BorderBrush" Value="#8888FF"/>
+			<Setter Property="BorderThickness" Value="3,0,0,0"/>
 		</Style>
 
 		<!-- Hover effect -->
 		<Style Selector="Button.nav-button:pointerover">
 			<Setter Property="Background" Value="#292934"/>
+			<Setter Property="Foreground" Value="#FFFFFF"/>
+		</Style>
+
+		<!-- Pressed effect -->
+		<Style Selector="Button.nav-button:pressed">
+			<Setter Property="Background" Value="#38384A"/>
 		</Style>
 
 	</Window.Styles>

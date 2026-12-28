@@ -1,7 +1,9 @@
 ﻿<UserControl
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    x:Class="RetroVault.App.Views.DashboardView">
+    xmlns:vm="using:RetroVault.App.ViewModels"
+    x:Class="RetroVault.App.Views.DashboardView"
+    x:DataType="vm:DashboardViewModel">
 
 	<ScrollViewer
         VerticalScrollBarVisibility="Auto"
@@ -51,7 +53,7 @@
                                     FontSize="11"
                                     Foreground="#9999A5"/>
 								<TextBlock
-                                    Text="0"
+                                    Text="{Binding TotalItems}"
                                     FontSize="30"
                                     FontWeight="Bold"
                                     Foreground="White"/>
@@ -69,7 +71,7 @@
                                     FontSize="11"
                                     Foreground="#9999A5"/>
 								<TextBlock
-                                    Text="0"
+                                    Text="{Binding MusicCount}"
                                     FontSize="30"
                                     FontWeight="Bold"
                                     Foreground="#8B9EFF"/>
@@ -87,7 +89,7 @@
                                     FontSize="11"
                                     Foreground="#9999A5"/>
 								<TextBlock
-                                    Text="0"
+                                    Text="{Binding FilmsCount}"
                                     FontSize="30"
                                     FontWeight="Bold"
                                     Foreground="#B58BFF"/>
@@ -105,7 +107,7 @@
                                     FontSize="11"
                                     Foreground="#9999A5"/>
 								<TextBlock
-                                    Text="0"
+                                    Text="{Binding GamesCount}"
                                     FontSize="30"
                                     FontWeight="Bold"
                                     Foreground="#70D6A0"/>
@@ -165,84 +167,97 @@
 				</StackPanel>
 			</Border>
 
+
 			<!-- QUICK ACCESS -->
-			<Border
-                Background="#191920"
-                CornerRadius="12"
-                Padding="24">
+			<Border Background="#191920"
+					CornerRadius="12"
+					Padding="24">
 
 				<StackPanel Spacing="18">
 
-					<TextBlock
-                        Text="Quick Access"
-                        FontSize="19"
-                        FontWeight="SemiBold"
-                        Foreground="White"/>
+					<TextBlock Text="Quick Access"
+							   FontSize="19"
+							   FontWeight="SemiBold"
+							   Foreground="White"/>
 
 					<Grid ColumnDefinitions="*,*,*"
-                          ColumnSpacing="16">
+						  ColumnSpacing="16">
 
-						<Border
-                            Grid.Column="0"
-                            Background="#23232D"
-                            CornerRadius="10"
-                            Padding="18">
-							<StackPanel Spacing="8">
-								<TextBlock
-                                    Text="Music"
-                                    FontSize="16"
-                                    FontWeight="SemiBold"
-                                    Foreground="White"/>
-								<TextBlock
-                                    Text="Browse your music collection"
-                                    FontSize="12"
-                                    Foreground="#9999A5"
-                                    TextWrapping="Wrap"/>
-							</StackPanel>
-						</Border>
+						<!-- MUSIC -->
+						<Button Grid.Column="0"
+								Background="#23232D"
+								Padding="18"
+								CornerRadius="10"
+								HorizontalContentAlignment="Stretch"
+								Command="{Binding NavigateCommand}"
+								CommandParameter="Music">
 
-						<Border
-                            Grid.Column="1"
-                            Background="#23232D"
-                            CornerRadius="10"
-                            Padding="18">
 							<StackPanel Spacing="8">
-								<TextBlock
-                                    Text="Films &amp; TV"
-                                    FontSize="16"
-                                    FontWeight="SemiBold"
-                                    Foreground="White"/>
-								<TextBlock
-                                    Text="Explore films and television"
-                                    FontSize="12"
-                                    Foreground="#9999A5"
-                                    TextWrapping="Wrap"/>
-							</StackPanel>
-						</Border>
+								<TextBlock Text="Music"
+										   FontSize="16"
+										   FontWeight="SemiBold"
+										   Foreground="White"/>
 
-						<Border
-                            Grid.Column="2"
-                            Background="#23232D"
-                            CornerRadius="10"
-                            Padding="18">
-							<StackPanel Spacing="8">
-								<TextBlock
-                                    Text="Games"
-                                    FontSize="16"
-                                    FontWeight="SemiBold"
-                                    Foreground="White"/>
-								<TextBlock
-                                    Text="Browse your games collection"
-                                    FontSize="12"
-                                    Foreground="#9999A5"
-                                    TextWrapping="Wrap"/>
+								<TextBlock Text="Browse your music collection"
+										   FontSize="12"
+										   Foreground="#9999A5"
+										   TextWrapping="Wrap"/>
 							</StackPanel>
-						</Border>
+
+						</Button>
+
+						<!-- FILMS & TV -->
+						<Button Grid.Column="1"
+								Background="#23232D"
+								Padding="18"
+								CornerRadius="10"
+								HorizontalContentAlignment="Stretch"
+								Command="{Binding NavigateCommand}"
+								CommandParameter="Films &amp; TV">
+
+							<StackPanel Spacing="8">
+								<TextBlock Text="Films &amp; TV"
+										   FontSize="16"
+										   FontWeight="SemiBold"
+										   Foreground="White"/>
+
+								<TextBlock Text="Explore films and television"
+										   FontSize="12"
+										   Foreground="#9999A5"
+										   TextWrapping="Wrap"/>
+							</StackPanel>
+
+						</Button>
+
+						<!-- GAMES -->
+						<Button Grid.Column="2"
+								Background="#23232D"
+								Padding="18"
+								CornerRadius="10"
+								HorizontalContentAlignment="Stretch"
+								Command="{Binding NavigateCommand}"
+								CommandParameter="Games">
+
+							<StackPanel Spacing="8">
+								<TextBlock Text="Games"
+										   FontSize="16"
+										   FontWeight="SemiBold"
+										   Foreground="White"/>
+
+								<TextBlock Text="Browse your games collection"
+										   FontSize="12"
+										   Foreground="#9999A5"
+										   TextWrapping="Wrap"/>
+							</StackPanel>
+
+						</Button>
 
 					</Grid>
 				</StackPanel>
 			</Border>
 
+
+		
 		</StackPanel>
 	</ScrollViewer>
 

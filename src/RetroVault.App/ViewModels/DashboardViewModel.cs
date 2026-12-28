@@ -1,15 +1,28 @@
-﻿
-using RetroVault.App.ViewModels;
+﻿using System;
+using CommunityToolkit.Mvvm.Input;
 
 namespace RetroVault.App.ViewModels;
 
-public class DashboardViewModel : ViewModelBase
+public partial class DashboardViewModel : ViewModelBase
 {
-    public int MusicCount => 42;
-    public int FilmsCount => 28;
-    public int GamesCount => 16;
-    public int BooksCount => 35;
+    private readonly Action<string> _navigate;
+
+    public DashboardViewModel(Action<string> navigate)
+    {
+        _navigate = navigate;
+    }
+
+    public int MusicCount => 12;
+    public int FilmsCount => 0;
+    public int GamesCount => 0;
+    public int BooksCount => 0;
 
     public int TotalItems =>
         MusicCount + FilmsCount + GamesCount + BooksCount;
+
+    [RelayCommand]
+    private void Navigate(string page)
+    {
+        _navigate(page);
+    }
 }
